@@ -1,21 +1,8 @@
 **-- WIKI CURRENTLY IN WRITING --**
 
-# I) Type
-Every JSON record contains a "Type" property, indicating which kind of page it is describing. On the website, there are different types of pages:
+# I) Documentation entry
 
-"Type" value | Corresponding page
--|-
-`Homepage` | The landing page of the website
-`Documentation` | A technology documentation entry.
-`DocumentationHomepage` | A technology documentation homepage, which also contains an index of all the documentation entries for that technology.
-`Tool` | A technology tool entry.
-`Tool Homepage` | A technology tool homepage, which also contains an index of all the tool entries for that technology.
-`Exercise` | A technology exercise entry.
-`Exercise Homepage` | A technology exercise homepage, which also contains an index of all the exercise entries for that technology.
-
-# II) Documentation entry
-
-## II.1) Root level
+## I.1) Root level
 
 JSON attribute | Datatype | Description | Example value
 -|-|-|-
@@ -28,7 +15,7 @@ JSON attribute | Datatype | Description | Example value
 `Categories` | `Array of strings` | The technology categories in which this documentation entry can be put. | `["Non-blocking", "Collective"]`
 `Languages` | `Array of objects` | The documentation entries, one per language. | See section 2.2
 
-### II.1.a) Example with a shared documentation
+### I.1.a) Example with a shared documentation
 
 ```json
 {
@@ -38,11 +25,11 @@ JSON attribute | Datatype | Description | Example value
     "SharedDescription":true,
     "Description":"MPI_Comm_size gets the number of MPI processes in the communicator given."
     "Categories":["Topology"]
-    "Languages": -- See section II.2) --
+    "Languages": -- See section I.2) --
 }
 ```
 
-### II.1.b) Example with no shared documentation
+### I.1.b) Example with no shared documentation
 ```json
 {
     "Type":"Documentation",
@@ -50,11 +37,11 @@ JSON attribute | Datatype | Description | Example value
     "DirectoryName":"mpi_datatype",
     "SharedDescription":false,
     "Categories":["Datatypes"]
-    "Languages": -- See section II.2) --
+    "Languages": -- See section I.2) --
 }
 ```
 
-## II.2) "Languages" array of objects
+## I.2) "Languages" array of objects
 
 Each documentation entry has a `"Languages"` attribute containing an array of objects, each representing the documentation entry for a given language, whose structure is as follows:
 
@@ -64,7 +51,7 @@ JSON Attribute | Datatype | Description | Value
 `"Parameters"` | `Array of objects` | Will be used to generate the "Parameters" section of the page, as well as producing the prototype code snippet when application. If the documentation entry is a function or subroutine, even if it does not accept any parameter, this attribute must be used (as an empty array if no parameter is accepted). | - Too long -
 `"Return"` | `Object` | If the documentation entry is a function and thus returns a value, this attribute must exist. It will be used to produce the "Return" section of the webpage. | `{"Name":"comm","Description":"The communicator considered","Type":"MPI_Comm"}`
 
-### II.2.a) Example with a shared documentation
+### I.2.a) Example with a shared documentation
 
 *(Following up on the `MPI_Comm_size` example given earlier)*
 
@@ -72,21 +59,21 @@ JSON Attribute | Datatype | Description | Value
 [
     {
         "Language":"C",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
         "Return":"MPI_SUCCESS if the routine completed successfully."
     },
     {
         "Language":"FORTRAN-90",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
     },
     {
         "Language":"FORTRAN-2008",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
     }
 ]
 ```
 
-### II.2.b) Example with no shared documentation
+### I.2.b) Example with no shared documentation
 
 *(Following up on the `MPI_Datatype` example given earlier)*
 
@@ -95,23 +82,23 @@ JSON Attribute | Datatype | Description | Value
     {
         "Language":"C",
         "Description":"In C, the MPI_Datatype is of type MPI_Datatype. The list of possible MPI_Datatypes is MPI_INT, MPI_DOUBLE, MPI_C_BOOL etc...",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
         "Return":"MPI_SUCCESS if the routine completed successfully."
     },
     {
         "Language":"FORTRAN-90",
         "Description":"In FORTRAN-90, the MPI_Datatype is of type INTEGER. The list of possible MPI_Datatypes is MPI_INTEGER, MPI_REAL, etc...",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
     },
     {
         "Language":"FORTRAN-2008",
         "Description":"In FORTRAN-2008, the MPI_Datatype is of type TYPE(MPI_Comm). The list of possible MPI_Datatypes is MPI_INTEGER, MPI_REAL, etc...",
-        "Parameters": -- See section II.3) --,
+        "Parameters": -- See section I.3) --,
     }
 ]
 ```
 
-## II.3) "Parameters" array of object
+## I.3) "Parameters" array of object
 
 Functions or subroutines that do accept parameters must provide an array of objects, each representing a parameter, whose structure is as follows:
 
@@ -121,7 +108,7 @@ JSON attribute | Type | Description | Example value
 `"Description"` | `String` | The description of the parameter role. | `"The variable in which store the size of the communicator."`
 `"Type"` | `String` | The type of the parameter. | `"int"`
 
-### II.3.a) Example
+### I.3.a) Example
 
 *(Following up on the `MPI_Comm_size` given earlier)
 
