@@ -107,10 +107,12 @@ JSON attribute | Type | Description | Example value
 `"Name"` | `String` | The name of the parameter. | `"my_comm_size"`
 `"Description"` | `String` | The description of the parameter role. | `"The variable in which store the size of the communicator."`
 `"Type"` | `String` | The type of the parameter. | `"int"`
+`"Optional"` | `Boolean` | Optional attribute to use only with programming languages that allow optional parameters such as FORTRAN-2008, it indicates whether the parameter is optional. | `true`
+`"Intent"` | `String` | Optional attribute to use only with programming languages that support parameter intent such as FORTRAN-2008, it indicates the access pattern to the parameter. Values are `"IN"` for read-only, `"OUT"` for write-only and `"INOUT"` for read-write. | `"IN"`
 
-### I.3.a) Example
+### I.3.a) Example without optional parameters or intent
 
-*(Following up on the `MPI_Comm_size` given earlier)
+*(Following up on the `MPI_Comm_size` given earlier, in C)
 
 ```json
 [
@@ -125,4 +127,108 @@ JSON attribute | Type | Description | Example value
         "Type":"int*"
     }
 ]
+```
+
+### I.3.b) Example with optional parameters and intent
+
+*(Following up on the `MPI_Comm_size` given earlier, in FORTRAN-2008)
+
+```json
+[
+    {
+        "Name": "comm",
+        "Description": "The communicator to query.",
+        "Type": "TYPE(MPI_Comm)",
+        "Optional": false,
+        "Intent": "IN"
+    },
+    {
+        "Name": "size",
+        "Description": "The variable in which store the size found.",
+        "Type": "INTEGER",
+        "Optional": false,
+        "Intent": "OUT"
+    },
+    {
+        "Name": "ierror",
+        "Description": "The error code of the size retrieval.",
+        "Type": "INTEGER",
+        "Optional": true,
+        "Intent": "OUT"
+    }
+]
+```
+
+## II.4) Full examples
+
+## II.4.a) Full example with shared description
+
+```json
+{
+    "Type":"Documentation",
+    "Name":"MPI_Comm_size",
+    "DirectoryName":"mpi_comm_size",
+    "SharedDescription":true,
+    "Description":"MPI_Comm_size gets the number of MPI processes in the communicator given."
+    "Categories":["Topology"]
+    "Languages": [
+        {
+            "Language":"C",
+            "Parameters": [
+                {
+                    "Name":"comm",
+                    "Description":"The MPI communicator to query.",
+                    "Type":"MPI_Comm"
+                },
+                {
+                    "Name":"size",
+                    "Description":"The variable in which store the size of the communicator.",
+                    "Type":"int*"
+                }
+            ],
+            "Return":"MPI_SUCCESS if the routine completed successfully."
+        },
+        {
+            "Language":"FORTRAN-90",
+            "Parameters": [
+                {
+                    "Name":"comm",
+                    "Description":"The MPI communicator to query.",
+                    "Type":"INTEGER"
+                },
+                {
+                    "Name":"size",
+                    "Description":"The variable in which store the size of the communicator.",
+                    "Type":"INTEGER"
+                }
+            ]
+        },
+        {
+            "Language":"FORTRAN-2008",
+            "Parameters": [
+                {
+                    "Name": "comm",
+                    "Description": "The communicator to query.",
+                    "Type": "TYPE(MPI_Comm)",
+                    "Optional": false,
+                    "Intent": "IN"
+                },
+                {
+                    "Name": "size",
+                    "Description": "The variable in which store the size found.",
+                    "Type": "INTEGER",
+                    "Optional": false,
+                    "Intent": "OUT"
+                },
+                {
+                    "Name": "ierror",
+                    "Description": "The error code of the size retrieval.",
+                    "Type": "INTEGER",
+                    "Optional": true,
+                    "Intent": "OUT"
+                }
+            ],
+        }
+    ]
+}
 ```
